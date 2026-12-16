@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laquelana · Próximamente</title>
+  <meta name="description" content="Laquelana: una comunidad lanera para descubrir y apoyar marcas independientes de lana en España. Próximamente.">
+  <meta name="theme-color" content="#EFECF3">
+  <link rel="canonical" href="https://laquelana.es/">
+  <meta property="og:title" content="Laquelana · Próximamente">
+  <meta property="og:description" content="Una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.">
+  <meta property="og:url" content="https://laquelana.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="ovillo.png" type="image/png">
+  <link rel="preload" href="fonts/orelega-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Orelega One";
+      src: url("fonts/orelega-one-latin-400-normal.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Alegreya Sans";
+      src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Alegreya Sans";
+      src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2");
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --fondo: #EFECF3;      /* lila claro, como el reel */
+      --tinta: #201828;      /* texto principal, ~14:1 sobre el fondo */
+      --morado: #591F9B;     /* logotipo, botón y enlaces, ~8.5:1 */
+      --morado-suave: #4E3A63; /* texto secundario, ~8.5:1 */
+      --linea: #B9A6D3;      /* solo decoración */
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .ovillo {
+      width: 104px;
+      height: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: "Orelega One", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 11vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--morado);
+      margin: 0 0 1rem;
+    }
+
+    .lema {
+      max-width: 30ch;
+      margin: 0 auto 2.25rem;
+      font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+    }
+
+    .pronto {
+      font-family: "Orelega One", Georgia, serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--morado);
+      margin: 0 0 2rem;
+    }
+
+    .pronto::before,
+    .pronto::after {
+      content: "";
+      display: inline-block;
+      width: 2.5rem;
+      height: 2px;
+      background: var(--linea);
+      vertical-align: middle;
+      margin: 0 0.75rem;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--morado);
+      color: var(--fondo);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .boton:hover { background: var(--tinta); }
+
+    .instagram {
+      color: var(--morado-suave);
+      margin: 0;
+    }
+
+    a { color: var(--morado); text-underline-offset: 0.2em; }
+    a:hover { color: var(--tinta); }
+    a.boton, a.boton:hover { color: var(--fondo); }
+
+    a:focus-visible {
+      outline: 3px solid var(--tinta);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .boton:focus-visible { border-radius: 999px; }
+
+    footer {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--morado-suave);
+      padding: 1.5rem;
+    }
+
+    footer p { margin: 0.25rem 0; }
+    .credito { font-size: 0.9rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="ovillo" src="ovillo.png" alt="" width="104">
+
+    <h1>Laquelana</h1>
+
+    <p class="lema">Una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.</p>
+
+    <p class="pronto">Próximamente</p>
+
+    <!--
+      BOTÓN DE LA BETA
+      Para mostrarlo: borra la palabra  hidden  de la línea de abajo.
+    -->
+    <a class="boton" href="beta/" hidden>Acceso a la versión Beta</a>
+
+    <p class="instagram">Mientras tanto, síguenos en Instagram: <a href="https://www.instagram.com/laquelana/">@laquelana</a></p>
+  </main>
+  <footer>
+    <p>© 2026 Laquelana</p>
+    <p class="credito">Un gracias especial a <a href="https://www.irasutoya.com/">Irasutoya</a> por la ilustración del ovillo.</p>
+  </footer>
+</body>
+</html>
