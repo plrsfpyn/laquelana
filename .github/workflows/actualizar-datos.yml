@@ -26,6 +26,7 @@ jobs:
       - name: Leer el Google Sheet y comprobar los datos
         env:
           PERMITIR_BAJADA: ${{ inputs.permitir_bajada }}
+          BETA_PASSWORD: ${{ secrets.BETA_PASSWORD }}
         run: python3 tools/actualizar_datos.py
       - name: Publicar si hay cambios
         env:

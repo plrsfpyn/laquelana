@@ -3,9 +3,9 @@
 
 Si algo no cuadra (falta una columna, un ID repetido, un número mal escrito...),
 termina con error y no toca nada: la web se queda como estaba.
-Solo usa la biblioteca estándar de Python.
+Solo usa la biblioteca estándar de Python, y Node para cifrar (tools/cifrar.js).
 """
-import csv, io, json, os, re, sys, unicodedata, urllib.request
+import csv, io, json, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, "beta", "datos.js")
@@ -158,14 +158,17 @@ def main():
                 sys.exit(f"ERROR: hay muchas menos {nombre} que antes ({a} → {n}). Si es a propósito, "
                          "ejecútalo a mano marcando «Permitir que desaparezcan muchas filas».")
 
-    def filas(lista):
-        return "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lista) + "\n]"
-
-    js = ("// Generado automáticamente desde el Google Sheet «Laquelana · Datos» por tools/actualizar_datos.py. No lo edites a mano.\n"
-          f"// Filas: {len(M)} marcas, {len(H)} lanas, {len(T)} tiendas\n"
-          f'const DATA = {{"M": {filas(M)},\n"H": {filas(H)}}};\nconst TIENDAS = {filas(T)};\n')
-    with open(SALIDA, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(js)
+    cabecera = ("// Generado automáticamente desde el Google Sheet «Laquelana · Datos» por tools/actualizar_datos.py. No lo edites a mano.\n"
+                "// Los datos van cifrados con la contraseña de la beta.\n"
+                f"// Filas: {len(M)} marcas, {len(H)} lanas, {len(T)} tiendas\n")
+    # Los datos en claro solo pasan por un archivo temporal, nunca por el repositorio.
+    with tempfile.TemporaryDirectory() as tmp:
+        claro = os.path.join(tmp, "datos.json")
+        with open(claro, "w", encoding="utf-8") as fh:
+            json.dump({"cabecera": cabecera, "datos": {"M": M, "H": H, "T": T}}, fh, ensure_ascii=False)
+        r = subprocess.run(["node", os.path.join(RAIZ, "tools", "cifrar.js"), claro, SALIDA])
+    if r.returncode:
+        sys.exit(r.returncode)
     print(f"Correcto: {len(M)} marcas, {len(H)} lanas, {len(T)} tiendas")
 
 
