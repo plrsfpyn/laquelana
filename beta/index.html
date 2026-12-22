@@ -456,7 +456,7 @@ function renderL(){
       <dt>Fuente</dt><dd>${link(x.url,"Ver ficha original")} · <button class="linklike" data-marca="${esc(x.mid)}">Ver la marca</button></dd>
     </dl></div></td></tr>` : "";
     const ovillo = (x.g?x.g+" g":"?")+" · "+(x.mt?x.mt+" m":"?");
-    return `<tr class="row" tabindex="0" data-l="${esc(x.id)}" aria-expanded="${o}"><td><div class="lname">${thumb(x)}<div class="ltxt">${esc(x.n)}${favB(x)}${x.etq.length?`<div>${x.etq.map(e=>`<span class="tag">${esc(e)}</span>`).join("")}</div>`:""}</div></div></td><td>${esc(x.m)}</td><td>${esc(x.f)}</td><td class="num">${ovillo}</td><td>${x.gr?esc(x.gr):'<span class="dim">—</span>'}</td><td>${x.ag?esc(x.ag):'<span class="dim">—</span>'}</td></tr>${det}`;
+    return `<tr class="row" tabindex="0" data-l="${esc(x.id)}" aria-expanded="${o}"><td><div class="lname">${thumb(x)}<div class="ltxt">${esc(x.n)}${favB(x)}${x.etq.length?`<div>${x.etq.map(e=>`<span class="tag">${esc(e)}</span>`).join("")}</div>`:""}</div></div></td><td>${esc(x.m)}</td><td>${esc(x.f)}</td><td class="num">${ovillo}</td><td>${x.gr?esc(x.gr):'<span class="dim">—</span>'}</td><td>${x.ag?esc(x.ag):'<span class="dim">La marca no lo indica</span>'}</td></tr>${det}`;
   }).join("") : `<tr><td colspan="6" class="empty">Ninguna lana coincide con esos filtros.</td></tr>`;
 }
 
