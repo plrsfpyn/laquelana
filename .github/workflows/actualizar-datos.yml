@@ -1,0 +1,44 @@
+name: Actualizar datos desde Google Sheets
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # cada día, 05:17 en invierno y 06:17 en verano (hora de Madrid)
+  workflow_dispatch:
+    inputs:
+      permitir_bajada:
+        description: Permitir que desaparezcan muchas filas
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: actualizar-datos
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer el Google Sheet y comprobar los datos
+        env:
+          PERMITIR_BAJADA: ${{ inputs.permitir_bajada }}
+        run: python3 tools/actualizar_datos.py
+      - name: Publicar si hay cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add beta/datos.js
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar datos desde Google Sheets"
+          git push
+          # Los commits de este robot no reconstruyen la web por sí solos: hay que pedirlo.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

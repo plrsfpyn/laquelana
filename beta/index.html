@@ -319,9 +319,8 @@ footer,.site-foot{font-size:15px}
   </footer>
 </div>
 
+<script src="datos.js"></script>
 <script>
-const DATA = {}; // datos retirados del historial
-const TIENDAS = []; // datos retirados del historial
 const M = DATA.M, H = DATA.H, TI = TIENDAS.filter(x=>x.e!=="Cerrada").sort((a,b)=>(a.p||"").localeCompare(b.p||"","es")||(a.m||"").localeCompare(b.m||"","es")||a.n.localeCompare(b.n,"es"));
 // Etiquetas cualitativas de lanas ocultas por ahora (los datos siguen en DATA.H[].etq_off).
 const SHOW_ETQ = false;
