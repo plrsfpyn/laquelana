@@ -161,7 +161,7 @@ def main():
     def filas(lista):
         return "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lista) + "\n]"
 
-    js = ("// Generado desde el Google Sheet por tools/actualizar_datos.py. No lo edites a mano.\n"
+    js = ("// Generado automáticamente desde el Google Sheet «Laquelana · Datos» por tools/actualizar_datos.py. No lo edites a mano.\n"
           f"// Filas: {len(M)} marcas, {len(H)} lanas, {len(T)} tiendas\n"
           f'const DATA = {{"M": {filas(M)},\n"H": {filas(H)}}};\nconst TIENDAS = {filas(T)};\n')
     with open(SALIDA, "w", encoding="utf-8", newline="\n") as fh:
