@@ -11,16 +11,16 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, "beta", "datos.js")
 CONFIG = os.path.join(RAIZ, "tools", "fuentes.json")
 
-LANAS = {"ID": "id", "ID marca": "mid", "Marca": "m", "Línea": "sub", "Nombre": "n", "Composición": "f",
+LANAS = {"ID": "id", "ID marca": "mid", "Marca": "m", "Nombre": "n", "Composición": "f",
          "Fibras": "tags", "Gramos": "g", "Metros": "mt", "Grosor": "gr", "Agujas (mm)": "ag", "Muestra": "mu",
-         "Ovillos jersey": "ov", "Precio (€)": "pr", "Cuidados": "care", "Certificaciones": "cl", "Origen": "or",
+         "Cuidados": "care", "Certificaciones": "cl", "Origen": "or",
          "Ficha original": "url", "Notas públicas": "nt", "Etiquetas": "etq"}
 MARCAS = {"ID": "id", "Nombre": "n", "Tipo": "t", "País": "p", "Web": "w", "Instagram": "ig",
           "Propietaria o grupo": "o", "Notas públicas": "nt"}
 TIENDAS = {"ID": "id", "Nombre": "n", "Provincia": "p", "Municipio": "m", "Tipo": "t", "Dirección": "d",
            "Código postal": "cp", "Barrio": "b", "Instagram": "ig", "Talleres": "tal", "Independiente": "ind",
            "Web": "w", "Notas públicas": "nt", "Estado": "e"}
-LISTAS, ENTEROS, DECIMALES = {"tags", "etq"}, {"g", "mt", "ov"}, {"pr"}
+LISTAS, ENTEROS, DECIMALES = {"tags", "etq"}, {"g", "mt"}, set()
 MINIMO = 0.8  # si desaparece más del 20 % de las filas, se para
 errores = []
 

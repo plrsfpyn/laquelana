@@ -257,7 +257,7 @@ footer,.site-foot{font-size:15px}
 
   <section class="how" aria-label="Por dónde empezar">
     <div class="paths">
-      <button class="path" data-go="lanas"><b>¿Quieres hacerte un jersey nuevo y no sabes qué tipo de lana usar?</b><span>Ve a <u>Lanas</u>, elige una fibra o una marca, y abre una fila para ver cuántos ovillos necesitas.</span></button>
+      <button class="path" data-go="lanas"><b>¿Quieres hacerte un jersey nuevo y no sabes qué tipo de lana usar?</b><span>Ve a <u>Lanas</u>, elige una fibra o una marca, y abre una fila para ver su muestra, sus cuidados y su origen.</span></button>
       <button class="path" data-go="marcas"><b>¿Tienes curiosidad por conocer marcas nuevas y locales?</b><span>Entra en <u>Marcas</u>, busca por país o por tipo y mira quién hay detrás de cada lana.</span></button>
       <button class="path" data-go="tiendas"><b>¿Hay una mercería cerca de ti?</b><span>Mira en <u>Tiendas</u> las mercerías y tiendas de lana independientes de tu provincia, con o sin web.</span></button>
     </div>
@@ -333,7 +333,7 @@ footer,.site-foot{font-size:15px}
       <li><b>Puede haber errores.</b> Hemos hecho una primera verificación de los datos, pero aun así puede haber errores, datos desactualizados o cambios que la marca haya hecho después. Además, no hemos visto ni analizado físicamente todos los hilos: solo conocemos en persona unos pocos.</li>
       <li><b>Comprueba antes de comprar.</b> Confirma siempre la composición, el grosor y los cuidados en la etiqueta o con la marca o la tienda, sobre todo si tienes alergia o sensibilidad a alguna fibra.</li>
       <li><b>Si falta algo, lo decimos.</b> Cuando una marca no lo ha contado verás «sin dato»: preferimos decirlo antes que inventarlo.</li>
-      <li><b>Los cálculos son orientativos.</b> Los metros para un jersey salen de los ovillos que indica cada marca para una talla 42. Lo que necesites de verdad depende del patrón, la muestra y la talla, así que compra con margen y del mismo lote.</li>
+      <li><b>Los datos de muestra son orientativos.</b> Lo que necesites de verdad depende del patrón, la muestra y la talla, así que compra con margen y del mismo lote.</li>
       <li><b>Sin precios por ahora.</b> Todavía no mostramos precios, porque la mayoría de las webs de las marcas no los publican y los que hay cambian a menudo.</li>
       <li><b>Somos independientes.</b> Ninguna marca ni tienda paga por aparecer en Laquelana ni por su posición en los listados. Que una marca o una tienda aparezca no significa que la recomendemos ni que tengamos relación con ella.</li>
       <li><b>Cada marca es suya.</b> Los nombres, logotipos e imágenes pertenecen a sus titulares. Si tienes una marca o una tienda y algo no es correcto, o prefieres no aparecer, escríbenos a <a href="mailto:pilar@pilarspuyana.com">pilar@pilarspuyana.com</a> y lo corregimos o lo retiramos.</li>
@@ -437,17 +437,14 @@ function yarnColor(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0)
 const thumb = x => `<span class="thumb" style="--yc:${yarnColor(x.id)}" aria-hidden="true">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:""}</span>`;
 function renderL(){
   const q = norm($("#l-q").value), mm=$("#l-m").value, f=$("#l-f").value, e=$("#l-e").value;
-  const rows = H.filter(x => (!mm||x.m===mm) && (!f||x.tags.includes(f)) && (!e||x.etq.includes(e)) && (!q || norm([x.n,x.m,x.f,x.nt,x.cl,x.sub,x.etq.join(" ")].join(" ")).includes(q)));
+  const rows = H.filter(x => (!mm||x.m===mm) && (!f||x.tags.includes(f)) && (!e||x.etq.includes(e)) && (!q || norm([x.n,x.m,x.f,x.nt,x.cl,x.etq.join(" ")].join(" ")).includes(q)));
   const vis = pageSlice("l", rows);
   $("#l-meta").textContent = `${rows.length} de ${H.length} lanas${rangeTxt("l", rows.length)}`;
   renderPager("l", rows.length);
   $("#l-body").innerHTML = rows.length ? vis.map(x => {
     const o = open.l.has(x.id);
-    const metros = (x.ov!=null && x.mt!=null) ? nf.format(x.ov*x.mt)+" m" : null;
     const det = o ? `<tr class="det"><td colspan="6"><div class="detin">${pqBox(x)}<dl>
-      <dt>Línea</dt><dd>${x.sub?esc(x.sub):'<span class="dim">—</span>'}</dd>
       <dt>Muestra (10 x 10 cm)</dt><dd>${x.mu?esc(x.mu):'<span class="dim">Sin dato</span>'}</dd>
-      <dt>Jersey talla 42</dt><dd>${x.ov!=null?`${x.ov} ovillos${metros?` · ${metros}`:""}${x.g?` · ${nf.format(x.ov*x.g)} g`:""}`:'<span class="dim">Sin dato</span>'}</dd>
       <dt>Cuidados</dt><dd>${x.care?esc(x.care):'<span class="dim">Sin dato</span>'}</dd>
       <dt>Certificaciones y declaraciones</dt><dd>${x.cl?esc(x.cl):'<span class="dim">Ninguna indicada</span>'}</dd>
       <dt>Origen</dt><dd>${x.or&&!x.or.startsWith("No indicado")?esc(x.or):'<span class="dim">No indicado</span>'}</dd>
