@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laquelana · Próximamente</title>
-  <meta name="description" content="Laquelana: una comunidad lanera para descubrir y apoyar marcas independientes de lana en España. Próximamente.">
+  <title>Laquelana · Beta privada</title>
+  <meta name="claude:search" content="Propuesta de página de inicio de Laquelana mientras está en beta privada: nombre, descripción, estado de la beta, botón para acceder a la beta y aviso para pedir la contraseña por Instagram. Fondo lila, texto morado y un ovillo rosa.">
+  <meta name="description" content="Laquelana: una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.">
   <meta name="theme-color" content="#EFECF3">
   <link rel="canonical" href="https://laquelana.es/">
-  <meta property="og:title" content="Laquelana · Próximamente">
+  <meta property="og:title" content="Laquelana · Beta privada">
   <meta property="og:description" content="Una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.">
   <meta property="og:url" content="https://laquelana.es/">
   <meta property="og:type" content="website">
@@ -65,47 +66,32 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 3rem 1.5rem 2rem;
-    }
-
-    .ovillo {
-      width: 104px;
-      height: auto;
-      margin-bottom: 1.5rem;
+      width: 100%;
+      padding: 2.5rem 1.5rem 1.5rem;
     }
 
     h1 {
       font-family: "Orelega One", Georgia, serif;
       font-weight: 400;
-      font-size: clamp(3rem, 11vw, 5.5rem);
+      font-size: clamp(3.5rem, 10vw, 7rem);
       line-height: 1;
-      letter-spacing: 0.01em;
       color: var(--morado);
-      margin: 0 0 1rem;
+      margin: 0 0 1.5rem;
     }
 
-    .lema {
-      max-width: 30ch;
-      margin: 0 auto 2.25rem;
-      font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+    .texto {
+      max-width: 36ch;
+      margin: 0 auto 1.75rem;
+      text-wrap: balance;
+      font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+      line-height: 1.45;
     }
 
-    .pronto {
-      font-family: "Orelega One", Georgia, serif;
-      font-size: clamp(1.5rem, 5vw, 2rem);
-      color: var(--morado);
-      margin: 0 0 2rem;
-    }
-
-    .pronto::before,
-    .pronto::after {
-      content: "";
-      display: inline-block;
-      width: 2.5rem;
-      height: 2px;
-      background: var(--linea);
-      vertical-align: middle;
-      margin: 0 0.75rem;
+    .ovillo {
+      display: block;
+      width: clamp(9rem, 22vh, 13rem);
+      height: auto;
+      margin: 0 auto 1.5rem;
     }
 
     .boton {
@@ -113,20 +99,17 @@
       background: var(--morado);
       color: var(--fondo);
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       text-decoration: none;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 2rem;
       border-radius: 999px;
-      margin-bottom: 2rem;
+      margin: 0.5rem 0 1.75rem;
       transition: background-color 0.15s ease;
     }
 
     .boton:hover { background: var(--tinta); }
 
-    .instagram {
-      color: var(--morado-suave);
-      margin: 0;
-    }
+    .acceso { font-size: 1.0625rem; max-width: 44ch; margin: 0 auto; text-wrap: balance; }
 
     a { color: var(--morado); text-underline-offset: 0.2em; }
     a:hover { color: var(--tinta); }
@@ -156,25 +139,18 @@
 </head>
 <body>
   <main>
-    <img class="ovillo" src="ovillo.png" alt="" width="104">
-
-    <h1>Laquelana</h1>
-
-    <p class="lema">Una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.</p>
-
-    <p class="pronto">Próximamente</p>
-
-    <!--
-      BOTÓN DE LA BETA
-      Para mostrarlo: borra la palabra  hidden  de la línea de abajo.
-    -->
-    <a class="boton" href="beta/" hidden>Acceso a la versión Beta</a>
-
-    <p class="instagram">Mientras tanto, síguenos en Instagram: <a href="https://www.instagram.com/laquelana/">@laquelana</a></p>
+    <img class="ovillo" src="ovillo-grande.webp" alt="" width="900" height="784">
+    <div>
+      <h1>Laquelana</h1>
+      <p class="texto">Una comunidad lanera para descubrir y apoyar marcas independientes de lana en España.</p>
+      <p class="texto">Laquelana está en beta privada y la beta pública está prevista para principios de 2027.</p>
+      <a class="boton" href="https://laquelana.es/beta/">Acceder a la beta</a>
+      <p class="acceso">Buscamos beta testers. Escríbenos por mensaje directo en Instagram: <a href="https://www.instagram.com/laquelana/">@laquelana</a>.</p>
+    </div>
   </main>
   <footer>
     <p>© 2026 Laquelana</p>
-    <p class="credito">Un gracias especial a <a href="https://www.irasutoya.com/">Irasutoya</a> por la ilustración del ovillo.</p>
+    <p class="credito">Web creada con la ayuda de un asistente de IA. Ilustración del ovillo: <a href="https://www.irasutoya.com/">Irasutoya</a>.</p>
   </footer>
 </body>
 </html>
